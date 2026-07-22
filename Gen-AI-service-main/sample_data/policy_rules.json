@@ -1,0 +1,171 @@
+{
+    "policies": [
+        {
+            "policy_id": "POL-AUTO-001",
+            "policy_type": "Comprehensive Auto Insurance",
+            "coverage": {
+                "collision": {
+                    "enabled": true,
+                    "deductible": 500,
+                    "max_coverage": 50000,
+                    "description": "Covers damage to your vehicle from collisions with other vehicles or objects"
+                },
+                "liability": {
+                    "enabled": true,
+                    "bodily_injury_per_person": 100000,
+                    "bodily_injury_per_accident": 300000,
+                    "property_damage": 50000,
+                    "description": "Covers damages you cause to others in an accident"
+                },
+                "medical_payments": {
+                    "enabled": true,
+                    "per_person": 10000,
+                    "description": "Covers medical expenses for you and passengers regardless of fault"
+                },
+                "uninsured_motorist": {
+                    "enabled": true,
+                    "coverage_amount": 100000,
+                    "description": "Covers you if hit by uninsured/underinsured driver"
+                },
+                "rental_reimbursement": {
+                    "enabled": true,
+                    "daily_limit": 50,
+                    "max_days": 30,
+                    "description": "Covers rental car costs while your vehicle is being repaired"
+                },
+                "towing": {
+                    "enabled": true,
+                    "max_amount": 100,
+                    "description": "Covers towing and labor costs"
+                }
+            },
+            "exclusions": [
+                "Intentional damage or self-inflicted damage",
+                "Damage while using vehicle for commercial purposes (rideshare, delivery) without commercial endorsement",
+                "Damage caused while driving under the influence of drugs or alcohol",
+                "Wear and tear, mechanical breakdown, or gradual deterioration",
+                "Damage from racing, speed contests, or stunts",
+                "Nuclear hazard or radioactive contamination",
+                "War or military action",
+                "Damage to personal belongings inside the vehicle (covered under homeowners/renters insurance)",
+                "Damage while vehicle is being used by unauthorized driver"
+            ],
+            "conditions": [
+                "Claim must be filed within 30 days of the accident",
+                "Police report required for accidents with injuries or damage exceeding $1,000",
+                "Policyholder must cooperate with investigation",
+                "Vehicle must have been properly maintained",
+                "All drivers must be listed on the policy or have permission to drive"
+            ],
+            "premium": {
+                "monthly": 150,
+                "annual": 1620,
+                "payment_status": "current"
+            }
+        },
+        {
+            "policy_id": "POL-AUTO-002",
+            "policy_type": "Basic Liability Auto Insurance",
+            "coverage": {
+                "collision": {
+                    "enabled": false,
+                    "description": "Not covered under basic liability"
+                },
+                "liability": {
+                    "enabled": true,
+                    "bodily_injury_per_person": 25000,
+                    "bodily_injury_per_accident": 50000,
+                    "property_damage": 25000,
+                    "description": "State minimum liability coverage"
+                },
+                "medical_payments": {
+                    "enabled": false,
+                    "description": "Not covered under basic liability"
+                },
+                "uninsured_motorist": {
+                    "enabled": true,
+                    "coverage_amount": 25000,
+                    "description": "Basic uninsured motorist coverage"
+                },
+                "rental_reimbursement": {
+                    "enabled": false,
+                    "description": "Not covered under basic liability"
+                },
+                "towing": {
+                    "enabled": false,
+                    "description": "Not covered under basic liability"
+                }
+            },
+            "exclusions": [
+                "Intentional damage or self-inflicted damage",
+                "Damage while using vehicle for commercial purposes",
+                "Damage caused while driving under the influence",
+                "Vehicle not properly registered or insured",
+                "Unauthorized drivers"
+            ],
+            "conditions": [
+                "Claim must be filed within 15 days of the accident",
+                "Police report required for all claims",
+                "Full cooperation with investigation required"
+            ],
+            "premium": {
+                "monthly": 65,
+                "annual": 702,
+                "payment_status": "current"
+            }
+        }
+    ],
+    "fraud_indicators": [
+        {
+            "indicator": "staged_accident",
+            "description": "Patterns suggesting the accident was deliberately caused",
+            "signals": [
+                "Multiple witnesses who are related to or known by claimant",
+                "Accident occurred in isolated area with no independent witnesses",
+                "Excessive number of passengers in vehicle",
+                "Prior claims with similar patterns"
+            ],
+            "weight": 0.9
+        },
+        {
+            "indicator": "exaggerated_damage",
+            "description": "Claimed damage does not match accident description",
+            "signals": [
+                "Damage amount significantly exceeds typical range for described accident type",
+                "Pre-existing damage claimed as accident damage",
+                "Repair estimates from non-certified shops significantly higher than certified shops"
+            ],
+            "weight": 0.8
+        },
+        {
+            "indicator": "inconsistent_timeline",
+            "description": "Dates and timeline of events don't align",
+            "signals": [
+                "Significant delay between accident date and claim filing",
+                "Medical treatment sought long after accident",
+                "Inconsistencies between police report time and claim statement time"
+            ],
+            "weight": 0.7
+        },
+        {
+            "indicator": "suspicious_medical_claims",
+            "description": "Medical claims that appear inflated or fabricated",
+            "signals": [
+                "Soft tissue injuries only with no objective diagnostic evidence",
+                "Treatment from providers known for inflated billing",
+                "Excessive treatment duration for minor accident"
+            ],
+            "weight": 0.75
+        },
+        {
+            "indicator": "policy_timing",
+            "description": "Suspicious timing relative to policy inception or changes",
+            "signals": [
+                "Claim filed shortly after policy inception",
+                "Recent coverage increase just before claim",
+                "History of policy lapses and reinstatements"
+            ],
+            "weight": 0.6
+        }
+    ]
+}
