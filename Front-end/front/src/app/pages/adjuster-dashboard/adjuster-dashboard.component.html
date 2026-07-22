@@ -1,0 +1,285 @@
+<div class="adjuster-dashboard-layout adjuster-theme animate-fade-in">
+  <!-- Left Navigation Sidebar -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span class="logo-text">Claim<span>Verify</span></span>
+      </div>
+      <span class="portal-badge">Adjudication Portal</span>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a (click)="selectTab('all')" class="menu-item" [class.active]="activeTab === 'all'">
+        <svg viewBox="0 0 24 24" class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/>
+          <rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>
+        </svg>
+        Dashboard
+      </a>
+      <a (click)="selectTab('pending')" class="menu-item" [class.active]="activeTab === 'pending'">
+        <svg viewBox="0 0 24 24" class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Pending Review
+      </a>
+      <a (click)="selectTab('approved')" class="menu-item" [class.active]="activeTab === 'approved'">
+        <svg viewBox="0 0 24 24" class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        Approved Claims
+      </a>
+      <a (click)="selectTab('denied')" class="menu-item" [class.active]="activeTab === 'denied'">
+        <svg viewBox="0 0 24 24" class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+        Denied Claims
+      </a>
+      <a class="menu-item">
+        <svg viewBox="0 0 24 24" class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.5 1z"/>
+        </svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="menu-item"><svg viewBox="0 0 24 24" class="menu-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Support</a>
+      <a (click)="logout()" class="menu-item logout-link">
+        <svg viewBox="0 0 24 24" class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Content Area -->
+  <main class="dashboard-content-pane">
+    <!-- Top Header -->
+    <header class="content-header">
+      <div class="search-claims-bar">
+        <svg viewBox="0 0 24 24" class="search-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input 
+          type="text" 
+          placeholder="Search claims, policyholders, or IDs..." 
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()"
+        />
+      </div>
+
+      <div class="header-right-actions">
+        <button class="icon-btn-header" title="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="icon-btn-header" title="Help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <div class="adjuster-profile-card">
+          <div class="profile-info">
+            <span class="p-name">{{ currentAdjuster?.name }}</span>
+            <span class="p-role">{{ currentAdjuster?.role }}</span>
+          </div>
+          <span class="avatar-circle">{{ getInitials(currentAdjuster?.name) }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Adjudicator Dashboard Content -->
+    <div class="content-container">
+      <!-- Title Row -->
+      <div class="dashboard-title-row">
+        <div>
+          <h2>Adjuster Dashboard</h2>
+          <p>Monitoring real-time claim flow and AI risk assessment metrics.</p>
+        </div>
+        <div class="title-buttons">
+          <button class="btn btn-outline-dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            {{ todayDateFormatted }}
+          </button>
+          <button class="btn btn-adjuster-accent" (click)="exportReport()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Export Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Metrics Cards Row -->
+      <div class="metrics-grid">
+        <!-- Card 1 -->
+        <div class="metric-card dark-glass-panel">
+          <div class="metric-header">
+            <span>Total Claims Today</span>
+            <span class="trend-badge positive">+12% vs yesterday</span>
+          </div>
+          <div class="metric-body">
+            <h3>{{ totalCount }}</h3>
+            <svg viewBox="0 0 24 24" class="m-icon icon-blue" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="metric-card dark-glass-panel">
+          <div class="metric-header">
+            <span>Pending Review</span>
+            <span class="trend-badge warning">4 high priority</span>
+          </div>
+          <div class="metric-body">
+            <h3>{{ pendingCount }}</h3>
+            <svg viewBox="0 0 24 24" class="m-icon icon-yellow" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="metric-card dark-glass-panel">
+          <div class="metric-header">
+            <span>Auto-Approved</span>
+            <span class="trend-badge success">66% Efficiency</span>
+          </div>
+          <div class="metric-body">
+            <h3>{{ approvedCount }}</h3>
+            <svg viewBox="0 0 24 24" class="m-icon icon-green" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="metric-card dark-glass-panel card-flagged">
+          <div class="metric-header">
+            <span>Flagged for Manual Review</span>
+            <span class="trend-badge danger">Needs attention</span>
+          </div>
+          <div class="metric-body">
+            <h3>{{ flaggedCount }}</h3>
+            <svg viewBox="0 0 24 24" class="m-icon icon-red" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="m10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Queue Section Table -->
+      <section class="queue-section dark-glass-panel">
+        <div class="queue-header-row">
+          <h3>Active Claim Queue</h3>
+          <div class="queue-tabs">
+            <button class="q-tab active">Real-time</button>
+            <button class="q-tab">Historical</button>
+            <button class="q-filter-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="claims-table">
+            <thead>
+              <tr>
+                <th>Claim ID</th>
+                <th>Policyholder Name</th>
+                <th>Date Submitted</th>
+                <th>AI Risk Score</th>
+                <th>Status</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let claim of filteredClaims" class="table-row-animate">
+                <td class="td-claim-id">{{ claim.id }}</td>
+                <td class="td-holder">{{ claim.policyholder }}</td>
+                <td class="td-date">{{ claim.dateSubmitted }}</td>
+                <td class="td-risk">
+                  <span class="risk-badge" [ngClass]="getRiskClass(claim.riskScore)">
+                    {{ claim.riskLevel }} ({{ claim.riskScore < 10 ? '0' + claim.riskScore : claim.riskScore }})
+                  </span>
+                </td>
+                <td class="td-status">
+                  <span class="status-badge" [ngClass]="getStatusClass(claim.status)">
+                    {{ claim.status === 'Flagged' ? 'FLAGGED' : (claim.status === 'Approved' ? 'AUTO-APPROVED' : 'PENDING') }}
+                  </span>
+                </td>
+                <td class="td-action text-right">
+                  <button 
+                    (click)="investigateClaim(claim.id)" 
+                    class="btn btn-action-table"
+                    [class.btn-investigate]="claim.status === 'Flagged'"
+                  >
+                    {{ claim.status === 'Flagged' ? 'Investigate' : 'Review' }}
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="filteredClaims.length === 0">
+                <td colspan="6" class="text-center no-claims-td">No claims matching your filter queue.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="queue-pagination">
+          <span>Showing 1-{{ filteredClaims.length }} of {{ filteredClaims.length }} claims</span>
+          <div class="pagination-buttons">
+            <button class="pag-btn" disabled>&lt;</button>
+            <button class="pag-btn" disabled>&gt;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Widgets Grid (Charts & Gauges) -->
+      <div class="bottom-widgets-grid">
+        <!-- Widget 1: Performance Bar Chart -->
+        <div class="widget-card dark-glass-panel">
+          <h3>Adjudication Performance</h3>
+          <div class="chart-container">
+            <div class="chart-y-axis">
+              <span>100</span><span>50</span><span>0</span>
+            </div>
+            <div class="chart-bars-trail">
+              <div class="chart-bar-item" *ngFor="let item of chartDays">
+                <div class="bar-fill" [style.height.%]="item.height" [class.highlight]="item.isToday">
+                  <span class="tooltip-bar">{{ item.height }}%</span>
+                </div>
+                <span class="bar-day">{{ item.day }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget 2: AI Status dial & info -->
+        <div class="widget-card dark-glass-panel">
+          <h3>AI System Status</h3>
+          <div class="ai-status-panel">
+            <div class="status-indicator">
+              <span class="pulse-dot"></span>
+              Core Adjudication Engine Online
+            </div>
+            <div class="metrics-dial-list">
+              <div class="dial-item">
+                <span class="d-label">Avg. Response Time</span>
+                <span class="d-val">142ms</span>
+              </div>
+              <div class="dial-divider"></div>
+              <div class="dial-item">
+                <span class="d-label">Confidence Level</span>
+                <span class="d-val">98.4%</span>
+              </div>
+            </div>
+            <button class="btn btn-outline-dark btn-full">View Analytics Detail</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

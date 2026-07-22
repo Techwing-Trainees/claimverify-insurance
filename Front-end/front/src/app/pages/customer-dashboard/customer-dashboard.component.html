@@ -1,0 +1,396 @@
+<div class="dashboard-wrapper animate-fade-in">
+  <!-- Customer Dashboard Header -->
+  <header class="dashboard-header glass-panel">
+    <div class="header-container">
+      <div class="logo" (click)="navigateTo('/')">
+        <svg viewBox="0 0 24 24" class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span class="logo-text">Claim<span>Verify</span></span>
+      </div>
+      <nav class="header-tabs">
+        <a class="tab-link active">My Claims</a>
+        <a (click)="navigateTo('/submit-claim')" class="tab-link">Submit New Claim</a>
+      </nav>
+      <div class="profile-actions">
+        <div class="user-profile">
+          <span class="avatar-badge">{{ userInitials }}</span>
+          <span class="user-name">{{ currentUser?.name }}</span>
+        </div>
+        <button class="btn-logout" (click)="logout()" title="Logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Main Grid -->
+  <main class="dashboard-main container">
+    <div class="dashboard-grid" *ngIf="claims.length > 0; else noClaimsState">
+      <!-- Left sidebar: Active Claims List -->
+      <section class="claims-sidebar">
+        <div class="sidebar-header">
+          <h3>Active Claims</h3>
+          <span class="count-badge">{{ claims.length }} Active</span>
+        </div>
+        <div class="claims-list">
+          <div 
+            *ngFor="let claim of claims" 
+            class="claim-item-card"
+            [class.selected]="selectedClaim?.id === claim.id"
+            (click)="selectClaim(claim)"
+          >
+            <div class="claim-card-row">
+              <span class="claim-id">{{ claim.id }}</span>
+              <span class="claim-status-badge" [ngClass]="getStatusClass(claim.status)">
+                {{ claim.status }}
+              </span>
+            </div>
+            <h4 class="claim-type">{{ claim.type }}</h4>
+            <div class="claim-card-row">
+              <span class="claim-date">Filed on {{ claim.dateSubmitted }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right content: Selected Claim Detail -->
+      <section class="claim-details-view animate-scale-in" *ngIf="selectedClaim">
+        <!-- Detail Header -->
+        <div class="detail-header-row">
+          <div>
+            <h2>Claim {{ selectedClaim.id }}</h2>
+            <p class="claim-subtitle">{{ selectedClaim.type }} <span *ngIf="selectedClaim.subtype">&bull; {{ selectedClaim.subtype }}</span></p>
+          </div>
+          <button class="btn btn-outline btn-contact" (click)="toggleChat()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            Contact Adjuster
+            <span class="chat-badge-count" *ngIf="selectedClaim.messages && selectedClaim.messages.length > 0">{{ selectedClaim.messages.length }}</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Stepper Panel -->
+        <div class="stepper-panel glass-panel">
+          <div class="stepper-track-line"></div>
+          
+          <div class="step-item" [ngClass]="getStepClass(1, selectedClaim)">
+            <div class="step-circle">
+              <span class="step-num">1</span>
+              <svg viewBox="0 0 24 24" class="step-check" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="step-label">Submitted</span>
+          </div>
+
+          <div class="step-item" [ngClass]="getStepClass(2, selectedClaim)">
+            <div class="step-circle">
+              <span class="step-num">2</span>
+              <svg viewBox="0 0 24 24" class="step-check" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="step-label">Under Review</span>
+          </div>
+
+          <div class="step-item" [ngClass]="getStepClass(3, selectedClaim)">
+            <div class="step-circle">
+              <span class="step-num">3</span>
+              <svg viewBox="0 0 24 24" class="step-check" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="step-label">Risk Assessment</span>
+          </div>
+
+          <div class="step-item" [ngClass]="getStepClass(4, selectedClaim)">
+            <div class="step-circle">
+              <span class="step-num">4</span>
+              <svg viewBox="0 0 24 24" class="step-check" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span class="step-cross">&times;</span>
+            </div>
+            <span class="step-label">Approved</span>
+          </div>
+
+          <div class="step-item" [ngClass]="getStepClass(5, selectedClaim)">
+            <div class="step-circle">
+              <span class="step-num">5</span>
+              <svg viewBox="0 0 24 24" class="step-check" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="step-label">Payout</span>
+          </div>
+        </div>
+
+        <!-- Detail Cards Grid -->
+        <div class="detail-cards-grid">
+          <!-- Statement Summary Card -->
+          <div class="detail-card glass-panel">
+            <h3>Statement Summary</h3>
+            <div class="statement-box">
+              <p>"{{ selectedClaim.statement }}"</p>
+            </div>
+            <div class="adjuster-info-row">
+              <div>
+                <span class="info-label">Adjuster Name</span>
+                <span class="info-val">{{ selectedClaim.adjusterName || 'Not Assigned' }}</span>
+              </div>
+              <div>
+                <span class="info-label">Est. Completion</span>
+                <span class="info-val">{{ selectedClaim.estCompletion || 'TBD' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evidence Photos Card -->
+          <div class="detail-card glass-panel">
+            <h3>Evidence Photos</h3>
+            <div class="evidence-photos-grid">
+              <div *ngFor="let photo of selectedClaim.evidencePhotos" class="evidence-photo-box">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                </div>
+                <span class="photo-name">{{ photo }}</span>
+              </div>
+              <div class="evidence-photo-box upload-trigger">
+                <div class="photo-placeholder dotted">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </div>
+                <span class="photo-name">Upload additional documentation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Document & Evidence Audit Card -->
+        <div class="detail-card glass-panel" style="margin-top: 1rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+            <h3 style="margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; color: #3b82f6;">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              AI Document & Evidence Audit
+            </h3>
+            <span style="font-size: 0.75rem; padding: 0.25rem 0.6rem; background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-radius: 999px; border: 1px solid rgba(59, 130, 246, 0.3);">
+              Verified
+            </span>
+          </div>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.75rem;">
+            Automated AI verification completed. Policy limits, document files, and evidence photos checked.
+          </p>
+          <div *ngIf="selectedClaim.discrepancies && selectedClaim.discrepancies.length > 0" style="background: rgba(15, 23, 42, 0.5); padding: 0.75rem; border-radius: 8px; font-size: 0.8rem; color: #cbd5e1;">
+            <div *ngFor="let disc of selectedClaim.discrepancies" style="margin-bottom: 0.3rem;">• {{ disc }}</div>
+          </div>
+        </div>
+
+        <!-- Timeline Activity Card -->
+        <div class="detail-card timeline-card glass-panel">
+          <h3>Timeline Activity</h3>
+          <div class="timeline-trail">
+            <div *ngFor="let event of selectedClaim.timeline" class="timeline-step">
+              <div class="timeline-dot animate-pulse"></div>
+              <div class="timeline-event-content">
+                <div class="timeline-event-header">
+                  <span class="event-title">{{ event.title }}</span>
+                  <span class="event-date">{{ event.date }}</span>
+                </div>
+                <p class="event-desc">{{ event.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Uploaded S3 Documents Card -->
+        <div class="detail-card docs-card glass-panel" *ngIf="selectedClaim.s3Files && selectedClaim.s3Files.length > 0">
+          <div class="docs-card-header">
+            <h3>Uploaded Files (Cloud Storage)</h3>
+          </div>
+          <div class="doc-list-customer" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div *ngFor="let file of selectedClaim.s3Files" class="s3-file-box" style="width: 170px; background: rgba(255,255,255,0.05); padding: 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+              <img [src]="file.fileUrl" style="width: 100%; height: 90px; object-fit: cover; border-radius: 4px;" *ngIf="file.fileUrl.match('.(jpeg|jpg|gif|png)$') != null" />
+              <div *ngIf="file.fileUrl.match('.(jpeg|jpg|gif|png)$') == null" style="width: 100%; height: 90px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border-radius: 4px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 36px; height: 36px; color: #60a5fa;">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </div>
+              <div style="font-size: 0.8rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0.5rem; color: #f1f5f9;" title="{{file.fileName}}">{{file.fileName}}</div>
+              <div style="display: flex; gap: 0.4rem; margin-top: 0.5rem;">
+                <a [href]="file.fileUrl" target="_blank" class="btn btn-outline" style="flex: 1; padding: 0.25rem 0.4rem; font-size: 0.72rem; text-align: center; display: flex; align-items: center; justify-content: center;">
+                  View
+                </a>
+                <button (click)="downloadDocument({ name: file.fileName, fileUrl: file.fileUrl }, selectedClaim)" class="btn btn-outline" style="flex: 1; padding: 0.25rem 0.4rem; font-size: 0.72rem; text-align: center; background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.4); color: #60a5fa;" title="Download file to device">
+                  Download
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submitted Documents Card with Download -->
+        <div class="detail-card docs-card glass-panel" *ngIf="selectedClaim.submittedDocuments.length > 0">
+          <div class="docs-card-header">
+            <h3>Submitted Documents</h3>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-outline btn-sm-dl" (click)="downloadClaimReport(selectedClaim)" title="Download PDF Report">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-sm">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                PDF Report
+              </button>
+              <button class="btn btn-outline btn-sm-dl" (click)="downloadClaimReportCsv(selectedClaim)" title="Download CSV Spreadsheet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-sm">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                CSV Data
+              </button>
+            </div>
+          </div>
+          <div class="doc-list-customer">
+            <div class="doc-row-customer" *ngFor="let doc of selectedClaim.submittedDocuments">
+              <div class="doc-icon-wrap-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </div>
+              <div class="doc-info-customer">
+                <span class="doc-name-sm">{{ doc.name }}</span>
+                <span class="doc-size-sm">{{ doc.size }}</span>
+              </div>
+              <div style="display: flex; gap: 0.4rem; align-items: center;">
+                <button class="doc-dl-btn-customer" (click)="previewDocument(doc, selectedClaim)" title="Preview {{ doc.name }} in browser" style="background: rgba(255,255,255,0.08);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+                <button class="doc-dl-btn-customer" (click)="downloadDocument(doc, selectedClaim)" title="Download {{ doc.name }} to File Manager">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Empty/No claims state -->
+    <ng-template #noClaimsState>
+      <div class="empty-dashboard glass-panel animate-scale-in">
+        <svg viewBox="0 0 24 24" class="empty-icon animate-pulse" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+          <line x1="9" y1="11" x2="15" y2="11"/>
+          <line x1="9" y1="17" x2="10" y2="17"/>
+        </svg>
+        <h3>No claims submitted yet</h3>
+        <p>Start by submitting your first insurance claim through our quick automated AI portal.</p>
+        <button class="btn btn-accent btn-large" (click)="navigateTo('/submit-claim')">Submit New Claim</button>
+      </div>
+    </ng-template>
+  </main>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    <div class="container footer-container">
+      <span class="copyright">&copy; 2026 ClaimVerify Insurance. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Support Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Chat Drawer Overlay -->
+  <div class="chat-drawer-backdrop animate-fade-in" *ngIf="isChatOpen" (click)="toggleChat()"></div>
+  
+  <div class="chat-drawer-panel glass-panel animate-slide-in" *ngIf="isChatOpen && selectedClaim">
+    <div class="chat-drawer-header">
+      <div class="chat-header-user">
+        <div class="chat-avatar-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div>
+          <h4 class="chat-title">{{ selectedClaim.adjusterName || 'Claim Adjuster' }}</h4>
+          <span class="chat-status-indicator"><span class="status-dot"></span> Assigned Claim Adjuster</span>
+        </div>
+      </div>
+      <button class="chat-close-btn" (click)="toggleChat()">&times;</button>
+    </div>
+
+    <div class="chat-claim-ref">
+      <span>Reference Claim: <strong>{{ selectedClaim.id }}</strong></span>
+      <span class="claim-ref-status">{{ selectedClaim.status }}</span>
+    </div>
+
+    <!-- Chat Messages History -->
+    <div class="chat-messages-container">
+      <div class="chat-empty-hint" *ngIf="!selectedClaim.messages || selectedClaim.messages.length === 0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <p>No messages yet. Send a message to your adjuster regarding your claim status, documentation, or questions.</p>
+      </div>
+
+      <div 
+        *ngFor="let msg of selectedClaim.messages" 
+        class="chat-bubble-wrapper"
+        [class.customer-msg]="msg.sender === 'customer'"
+        [class.adjuster-msg]="msg.sender === 'adjuster'"
+      >
+        <div class="chat-bubble-sender">{{ msg.senderName }}</div>
+        <div class="chat-bubble">
+          {{ msg.text }}
+        </div>
+        <div class="chat-bubble-time">{{ msg.timestamp }}</div>
+      </div>
+    </div>
+
+    <!-- Chat Input Area -->
+    <div class="chat-drawer-footer">
+      <form (ngSubmit)="sendChatMessage()" class="chat-input-form">
+        <input 
+          type="text" 
+          [(ngModel)]="chatInput" 
+          name="chatInput" 
+          placeholder="Type your message to the adjuster..." 
+          class="chat-input"
+          [disabled]="isSendingChat"
+        />
+        <button type="submit" class="btn btn-accent chat-send-btn" [disabled]="!chatInput.trim() || isSendingChat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

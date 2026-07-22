@@ -1,0 +1,257 @@
+<div class="landing-wrapper animate-fade-in">
+  <!-- Navigation Header -->
+  <header class="main-header glass-panel">
+    <div class="header-container">
+      <div class="logo" (click)="navigateTo('/')">
+        <svg viewBox="0 0 24 24" class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span class="logo-text">Claim<span>Verify</span></span>
+      </div>
+      <nav class="nav-links">
+        <a (click)="scrollToSection('features')" style="cursor:pointer">How it Works</a>
+        <a (click)="scrollToSection('speed')" style="cursor:pointer">Solutions</a>
+        <a (click)="scrollToSection('about')" style="cursor:pointer">About Us</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-text" (click)="navigateTo('/login')">Policyholder Login</button>
+        <button class="btn btn-primary" (click)="navigateTo('/adjuster/login')">Adjuster Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="tag">Next-Gen Insurance</span>
+        <h1>Insurance Claims, Verified by AI.</h1>
+        <p class="hero-desc">
+          Fast, fair, and transparent adjudication for policyholders and adjusters. Experience the future of claim processing.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-accent btn-large" (click)="navigateTo('/login')">Submit a Claim</button>
+          <button class="btn btn-outline btn-large" (click)="scrollToSection('features')">Learn More</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card glass-panel animate-scale-in">
+          <div class="card-header">
+            <div class="header-dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <span class="card-title">AI Claim Auditor</span>
+          </div>
+          <div class="card-body">
+            <div class="ai-status">
+              <div class="status-indicator success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="status-text">
+                <h3>Claim Verified</h3>
+                <p>Instant AI verification complete</p>
+              </div>
+            </div>
+            <div class="visual-chart">
+              <div class="bar-group">
+                <div class="bar-label">Metadata Check</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-label">Damage Assessment</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 95%"></div></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-label">Fraud Detection Scan</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enterprise Verification Section -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Enterprise Grade Verification</h2>
+        <p>Streamlining every step of the insurance journey with intelligent automation.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass-panel">
+          <div class="feature-icon font-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3>AI Risk Assessment</h3>
+          <p>Instant analysis of evidence and statements using advanced neural networks. Our system flags inconsistencies and validates proof in seconds.</p>
+        </div>
+        
+        <div class="feature-card dark-feature-card">
+          <div class="feature-icon font-icon accent-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Real-time Tracking</h3>
+          <p>Full transparency for policyholders throughout the process. Know exactly where your claim stands at any moment.</p>
+          <div class="tracking-mini-steps">
+            <div class="mini-step active">Submitted</div>
+            <div class="mini-step active">AI Verification</div>
+            <div class="mini-step">Final Review</div>
+          </div>
+        </div>
+
+        <div class="feature-card glass-panel">
+          <div class="feature-icon font-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Adjuster Efficiency</h3>
+          <p>Powerful tools to streamline review and payouts. Adjusters process 3x more claims with automated prioritization.</p>
+        </div>
+
+        <div class="feature-card image-feature-card" style="background: linear-gradient(135deg, #0a6c74 0%, #1e3a8a 100%); color: white;">
+          <div class="feature-icon font-icon white-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3>Instant Payouts</h3>
+          <p>Approved funds reach accounts in under 2 hours. Seamless transaction handling powered by verified AI confidence levels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience the Speed Section -->
+  <section id="speed" class="speed-section">
+    <div class="container speed-grid">
+      <div class="speed-content">
+        <h2>Experience the Speed</h2>
+        <p class="section-subtitle">
+          Our proprietary AI engines analyze claim evidence, documents, and damage photos with 99.8% accuracy.
+        </p>
+        <ul class="speed-list">
+          <li>
+            <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            Auto-validation of metadata and GPS locations
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            Fraud detection cross-referenced with public records
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" class="check-icon" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            Smart categorization of claim severity
+          </li>
+        </ul>
+      </div>
+      <div class="speed-visual">
+        <div class="upload-mock-card glass-panel">
+          <div class="upload-area">
+            <svg viewBox="0 0 24 24" class="upload-icon" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span class="upload-title">Drag & Drop Evidence</span>
+            <span class="upload-desc">Upload photos or documents to see AI analysis</span>
+          </div>
+          <div class="confidence-gauge">
+            <div class="gauge-header">
+              <span>System Confidence</span>
+              <span class="gauge-value">98%</span>
+            </div>
+            <div class="gauge-bar"><div class="gauge-fill animate-pulse" style="width: 98%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>About ClaimVerify</h2>
+        <p>Trusted by leading insurance carriers to deliver faster, fairer, and fraud-resistant claim adjudication.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass-panel">
+          <div class="about-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Our Mission</h3>
+          <p>We eliminate insurance fraud and processing delays through AI-driven claim intelligence. Every claim is processed with maximum fairness, speed, and transparency.</p>
+        </div>
+        <div class="about-card glass-panel">
+          <div class="about-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+            </svg>
+          </div>
+          <h3>Founded in 2019</h3>
+          <p>Headquartered in San Francisco, CA. ClaimVerify serves over 2.4 million policyholders across 38 U.S. states in partnership with major national carriers.</p>
+        </div>
+        <div class="about-card glass-panel">
+          <div class="about-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>World-Class Team</h3>
+          <p>Our team of 140+ engineers, data scientists, and former insurance executives has built the most accurate claim risk model in the industry, with 99.8% precision.</p>
+        </div>
+      </div>
+      <div class="partner-logos">
+        <h4>Trusted By America's Leading Carriers</h4>
+        <div class="logos-row">
+          <span class="partner-badge">State Farm</span>
+          <span class="partner-badge">GEICO</span>
+          <span class="partner-badge">Progressive</span>
+          <span class="partner-badge">Allstate</span>
+          <span class="partner-badge">Liberty Mutual</span>
+          <span class="partner-badge">Farmers</span>
+          <span class="partner-badge">Nationwide</span>
+          <span class="partner-badge">Travelers</span>
+          <span class="partner-badge">USAA</span>
+          <span class="partner-badge">Chubb</span>
+          <span class="partner-badge">American Family</span>
+          <span class="partner-badge">Erie Insurance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="container footer-container">
+      <span class="copyright">&copy; 2026 ClaimVerify AI. Enterprise Secure.</span>
+      <div class="footer-links">
+        <a href="#">Support Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+</div>
