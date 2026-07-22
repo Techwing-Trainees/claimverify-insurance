@@ -1,0 +1,353 @@
+<div class="submit-claim-wrapper animate-fade-in">
+  <!-- Stepper Header -->
+  <header class="wizard-header glass-panel" *ngIf="currentStep < 5">
+    <div class="header-container container">
+      <div class="logo" (click)="navigateTo('/dashboard')">
+        <svg viewBox="0 0 24 24" class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span class="logo-text">Claim<span>Verify</span></span>
+      </div>
+      
+      <!-- Percentage Tracker -->
+      <div class="progress-indicator">
+        <span class="step-progress-text">Step {{ currentStep }} of 4: {{ currentStep === 1 ? 'Policy Details' : (currentStep === 2 ? 'Select Provider' : (currentStep === 3 ? 'Statement' : 'Evidence')) }}</span>
+        <div class="progress-track-mini">
+          <div class="progress-fill-mini" [style.width.%]="(currentStep - 1) * 33.3"></div>
+        </div>
+        <span class="pct-text">{{ (currentStep - 1) * 25 }}% Complete</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Wizard Area -->
+  <main class="wizard-main container">
+    <!-- STEP 1: Policy Details (Page 11 Layout) -->
+    <div class="wizard-card glass-panel animate-scale-in" *ngIf="currentStep === 1">
+      <div class="wizard-step-header">
+        <h2>Submit a New Claim</h2>
+        <p>Step 1 of 4: Please provide the basic details of your insurance policy and the incident.</p>
+      </div>
+
+      <form [formGroup]="policyForm" class="wizard-form">
+        <div class="form-group">
+          <label for="policyNumber">Policy Number</label>
+          <input 
+            id="policyNumber" 
+            type="text" 
+            formControlName="policyNumber" 
+            placeholder="e.g. CV-8829-XJ"
+            [class.error]="policyForm.get('policyNumber')?.invalid && policyForm.get('policyNumber')?.touched"
+          />
+          <div class="validation-error" *ngIf="policyForm.get('policyNumber')?.invalid && policyForm.get('policyNumber')?.touched">
+            Policy number is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="incidentDate">Incident Date</label>
+          <input 
+            id="incidentDate" 
+            type="date" 
+            formControlName="incidentDate"
+            [class.error]="policyForm.get('incidentDate')?.invalid && policyForm.get('incidentDate')?.touched"
+          />
+          <div class="validation-error" *ngIf="policyForm.get('incidentDate')?.invalid && policyForm.get('incidentDate')?.touched">
+            Incident date is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="incidentLocation">Incident Location</label>
+          <input 
+            id="incidentLocation" 
+            type="text" 
+            formControlName="incidentLocation" 
+            placeholder="Street address, City, State"
+            [class.error]="policyForm.get('incidentLocation')?.invalid && policyForm.get('incidentLocation')?.touched"
+          />
+          <div class="validation-error" *ngIf="policyForm.get('incidentLocation')?.invalid && policyForm.get('incidentLocation')?.touched">
+            Location is required.
+          </div>
+        </div>
+
+        <!-- Simulated Map Visual -->
+        <div class="map-visual-card">
+          <div class="map-simulation">
+            <svg class="map-grid-pattern" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <!-- Grid Roads -->
+              <rect x="0" y="0" width="100" height="100" fill="#e8f5e9"/>
+              <line x1="20" y1="0" x2="20" y2="100" stroke="#ffffff" stroke-width="4"/>
+              <line x1="60" y1="0" x2="60" y2="100" stroke="#ffffff" stroke-width="6"/>
+              <line x1="0" y1="40" x2="100" y2="40" stroke="#ffffff" stroke-width="5"/>
+              <line x1="0" y1="80" x2="100" y2="80" stroke="#ffffff" stroke-width="3"/>
+              
+              <!-- Water/Parks -->
+              <rect x="75" y="0" width="25" height="30" fill="#bbdefb"/>
+              <circle cx="35" cy="20" r="8" fill="#c8e6c9"/>
+            </svg>
+            <div class="map-pin-pulse"></div>
+            <button type="button" class="btn btn-primary btn-map-loc" (click)="useCurrentLocation()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="loc-icon">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              Use current location
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="wizard-actions">
+        <button class="btn btn-outline" (click)="navigateTo('/dashboard')">Cancel</button>
+        <button class="btn btn-accent" (click)="nextStep()" [disabled]="policyForm.invalid">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Select Insurance Provider (Page 2 Layout) -->
+    <div class="wizard-card glass-panel animate-scale-in" *ngIf="currentStep === 2">
+      <div class="wizard-step-header text-center">
+        <h2>Select Your Insurance Provider</h2>
+        <p>Choose your insurance company to link your policy details automatically.</p>
+      </div>
+
+      <!-- Search bar -->
+      <div class="search-provider-bar">
+        <svg viewBox="0 0 24 24" class="search-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input 
+          type="text" 
+          placeholder="Search for your insurance company..." 
+          [(ngModel)]="providerSearch"
+        />
+      </div>
+
+      <!-- Grid of provider cards -->
+      <div class="provider-grid">
+        <div 
+          *ngFor="let provider of getFilteredProviders()" 
+          class="provider-card"
+          [class.selected]="provider.selected"
+          (click)="selectProvider(provider.name)"
+        >
+          <div class="selected-checkmark" *ngIf="provider.selected">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="provider-logo-mock">
+            <svg viewBox="0 0 24 24" class="bank-icon" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 22h18M6 18V9M10 18V9M14 18V9M18 18V9M12 2 2 7v2h20V7L12 2z"/>
+            </svg>
+          </div>
+          <span class="provider-name">{{ provider.name }}</span>
+        </div>
+      </div>
+
+      <div class="wizard-actions">
+        <button class="btn btn-outline" (click)="prevStep()">&larr; Back</button>
+        <button class="btn btn-accent" (click)="nextStep()" [disabled]="!selectedProvider">Next Step &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Insured Statement -->
+    <div class="wizard-card glass-panel animate-scale-in" *ngIf="currentStep === 3">
+      <div class="wizard-step-header">
+        <h2>Insured Statement</h2>
+        <p>Step 3 of 4: Provide a detailed written description explaining how the incident occurred.</p>
+      </div>
+
+      <form [formGroup]="statementForm" class="wizard-form">
+        <div class="form-group">
+          <label for="statement">Statement Summary</label>
+          <textarea 
+            id="statement" 
+            formControlName="statement" 
+            rows="6" 
+            placeholder="Please write what happened... e.g. I was driving through the intersection when a vehicle ran the red light and clipped my front bumper..."
+            [class.error]="statementForm.get('statement')?.invalid && statementForm.get('statement')?.touched"
+          ></textarea>
+          <div class="validation-error" *ngIf="statementForm.get('statement')?.invalid && statementForm.get('statement')?.touched">
+            Statement is required and must be at least 20 characters.
+          </div>
+        </div>
+      </form>
+
+      <div class="wizard-actions">
+        <button class="btn btn-outline" (click)="prevStep()">&larr; Back</button>
+        <button class="btn btn-accent" (click)="nextStep()" [disabled]="statementForm.invalid">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Evidence & Supporting Documents (Page 13 Layout) -->
+    <div class="wizard-card glass-panel animate-scale-in" *ngIf="currentStep === 4">
+      <div class="wizard-step-header">
+        <h2>Supporting Documents</h2>
+        <p>Step 4 of 4: Provide evidence to expedite your claim process. Include photos of damage and official reports.</p>
+      </div>
+
+      <!-- Drag & Drop Zone -->
+      <div class="drag-drop-zone" (click)="fileInput.click()" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
+        <svg viewBox="0 0 24 24" class="cloud-upload-icon animate-pulse" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21.5 15a4.5 4.5 0 0 0-1.95-8.9 5.5 5.5 0 0 0-10.1 0A4.5 4.5 0 0 0 3 10.5 4.5 4.5 0 0 0 7.5 15"/>
+          <polyline points="16 10 12 6 8 10"/>
+          <line x1="12" y1="6" x2="12" y2="18"/>
+        </svg>
+        <span class="upload-title">Drop files here or click to upload</span>
+        <span class="upload-desc">Accepted formats: JPG, PNG, PDF (Max 10MB each).</span>
+        <button type="button" class="btn btn-outline btn-upload">Browse Files</button>
+        <input type="file" #fileInput multiple (change)="onFileSelected($event)" style="display: none" />
+      </div>
+
+      <!-- Uploaded Files Section -->
+      <div class="uploaded-files-section" *ngIf="uploadedFiles.length > 0">
+        <h3>Uploaded Files ({{ uploadedFiles.length }})</h3>
+        <div class="files-grid">
+          <div *ngFor="let file of uploadedFiles; let i = index" class="file-item-badge">
+            <div class="file-icon-mock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="doc-icon">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="file-meta-info">
+              <span class="file-name">{{ file.name }}</span>
+              <span class="file-size">{{ file.size }} &bull; Image Document</span>
+            </div>
+            <button type="button" class="btn-delete-file" (click)="removeFile(i)">&times;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading overlay during simulated AI audit -->
+      <div class="ai-audit-loading-overlay" *ngIf="isLoading">
+        <div class="ai-loading-box text-center">
+          <span class="spinner-large"></span>
+          <h3>AI System Analyzing Evidence...</h3>
+          <p>Processing GPS metadata, photo integrity, and statement cross-references.</p>
+        </div>
+      </div>
+
+      <div class="wizard-actions">
+        <button class="btn btn-outline" (click)="prevStep()">&larr; Back</button>
+        <button class="btn btn-accent" (click)="submitClaim()" [disabled]="isLoading">Continue to Review &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Success Screen (Page 8 Layout) -->
+    <div class="wizard-card success-card glass-panel animate-scale-in text-center" *ngIf="currentStep === 5 && newClaim">
+      <div class="success-badge-large animate-scale-in">
+        <svg viewBox="0 0 24 24" class="success-badge-icon" fill="none" stroke="currentColor" stroke-width="3">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h2 class="success-title">Claim Successfully Submitted</h2>
+      <p class="success-desc">
+        Your claim has been received and is now being processed by our AI-assisted verification system.
+      </p>
+
+      <!-- Claim reference card -->
+      <div class="claim-reference-box">
+        <span class="ref-label">Claim Reference Number</span>
+        <div class="ref-row">
+          <span class="ref-id">{{ newClaim.id }}</span>
+          <button class="btn-copy" (click)="copyClaimId()" [class.copied]="isCopied">
+            {{ isCopied ? 'Copied' : 'Copy' }}
+          </button>
+        </div>
+        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem;">
+          <button class="btn btn-outline btn-download-pdf" (click)="downloadClaimSummary()" title="Download PDF Report to File Manager">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Download PDF
+          </button>
+          <button class="btn btn-outline btn-download-pdf" (click)="downloadClaimSummaryCsv()" title="Download CSV Spreadsheet" style="border-color: rgba(59, 130, 246, 0.4); color: #60a5fa;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Download CSV
+          </button>
+        </div>
+        <span class="processing-tag animate-pulse">AI Processing</span>
+      </div>
+
+      <!-- Informative split grid -->
+      <div class="success-split-grid text-left">
+        <!-- Next Steps Card -->
+        <div class="next-steps-card">
+          <h3>What Happens Next</h3>
+          <div class="vertical-trail-steps">
+            <div class="trail-step active">
+              <span class="step-indicator">1</span>
+              <div>
+                <h4>AI Analysis (Underway)</h4>
+                <p>Our system is reviewing your evidence using advanced pattern recognition.</p>
+              </div>
+            </div>
+            <div class="trail-step">
+              <span class="step-indicator">2</span>
+              <div>
+                <h4>Adjuster Review</h4>
+                <p>A certified professional will verify the AI's findings for complex details.</p>
+              </div>
+            </div>
+            <div class="trail-step">
+              <span class="step-indicator">3</span>
+              <div>
+                <h4>Final Decision</h4>
+                <p>You will receive a notification and update within 24 hours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Details Card -->
+        <div class="summary-details-card">
+          <h3>Claim Summary</h3>
+          <div class="summary-list">
+            <div class="summary-item">
+              <span class="summary-label">Claim Type</span>
+              <span class="summary-val">{{ newClaim.type }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Date Submitted</span>
+              <span class="summary-val">{{ newClaim.dateSubmitted }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Policy Number</span>
+              <span class="summary-val">{{ newClaim.policyNumber }}</span>
+            </div>
+          </div>
+          <!-- Mock embedded receipt design -->
+          <div class="mock-receipt-graphic">
+            <div class="receipt-header"></div>
+            <div class="receipt-body"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-success-actions">
+        <button class="btn btn-accent btn-large" (click)="trackClaimStatus()">Track Claim Status</button>
+        <button class="btn btn-outline btn-large" (click)="navigateTo('/dashboard')">Back to Dashboard</button>
+      </div>
+      
+      <p class="support-footer">Have questions? <a href="#">Contact Support</a> available 24/7.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="wizard-footer" *ngIf="currentStep < 5">
+    <div class="container footer-container">
+      <span class="copyright">&copy; 2026 ClaimVerify Insurance. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Support Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+</div>

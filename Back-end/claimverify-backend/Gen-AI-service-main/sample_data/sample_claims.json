@@ -1,0 +1,78 @@
+[
+    {
+        "claim_id": "SAMPLE-001",
+        "policyholder": {
+            "name": "John Smith",
+            "policy_id": "POL-AUTO-001",
+            "email": "john.smith@email.com",
+            "phone": "555-0123"
+        },
+        "accident_statement": "On March 15, 2026, at approximately 3:45 PM, I was driving westbound on Highway 101 near Exit 24 when a red sedan ran a red light at the intersection of Highway 101 and Oak Street. The other vehicle struck the front passenger side of my 2023 Honda Accord. The impact caused significant damage to the front bumper, right headlight, and right fender. I was wearing my seatbelt and the airbags did not deploy. I experienced neck pain and visited the emergency room that evening. The other driver, Maria Garcia, admitted fault at the scene. A police report was filed (Report #PR-2026-4521). There were two independent witnesses at the scene.",
+        "accident_date": "2026-03-15",
+        "accident_location": "Highway 101 & Oak Street, Springfield",
+        "damage_description": "Front bumper crushed, right headlight shattered, right fender dented, minor frame alignment issue",
+        "estimated_damage": 8500,
+        "injuries": "Neck strain (whiplash), minor bruising from seatbelt",
+        "police_report_number": "PR-2026-4521",
+        "witnesses": ["James Wilson", "Sarah Chen"],
+        "other_party": {
+            "name": "Maria Garcia",
+            "insurance": "StateFarm Policy #SF-9982",
+            "admitted_fault": true
+        },
+        "documents": ["police_report.pdf", "damage_photos.zip", "er_visit_receipt.pdf"],
+        "expected_result": {
+            "risk_score": 15,
+            "decision": "APPROVED",
+            "reasoning": "Clear fault by other party, police report filed, independent witnesses, reasonable damage estimate"
+        }
+    },
+    {
+        "claim_id": "SAMPLE-002",
+        "policyholder": {
+            "name": "Robert Johnson",
+            "policy_id": "POL-AUTO-001",
+            "email": "r.johnson@email.com",
+            "phone": "555-0456"
+        },
+        "accident_statement": "I was in a parking lot at Westfield Mall on April 2, 2026 around 7 PM. When I came back to my car, I found extensive damage to the entire left side. Nobody left a note. The damage includes deep scratches and dents along the driver side doors and rear quarter panel. I also noticed my side mirror was completely broken off. I didn't see any security cameras in the area. I want to claim $15,000 for repairs and $5,000 for a rental car while it's being fixed.",
+        "accident_date": "2026-04-02",
+        "accident_location": "Westfield Mall Parking Lot, Level 3",
+        "damage_description": "Deep scratches and dents along entire left side, broken side mirror, rear quarter panel damage",
+        "estimated_damage": 20000,
+        "injuries": "None",
+        "police_report_number": "",
+        "witnesses": [],
+        "other_party": null,
+        "documents": ["damage_photos.zip"],
+        "expected_result": {
+            "risk_score": 55,
+            "decision": "MANUAL_REVIEW",
+            "reasoning": "No witnesses, no police report, no security footage, high damage claim for parking lot incident, rental claim seems excessive"
+        }
+    },
+    {
+        "claim_id": "SAMPLE-003",
+        "policyholder": {
+            "name": "Lisa Chen",
+            "policy_id": "POL-AUTO-002",
+            "email": "lisa.chen@email.com",
+            "phone": "555-0789"
+        },
+        "accident_statement": "My car was totaled on January 28, 2026 when I swerved to avoid a deer on Route 9. I went off the road and hit a tree. The front of my 2024 Toyota Camry is completely destroyed. I need $35,000 to replace the vehicle. I also had $3,000 worth of electronics in the trunk that were damaged. I went to the doctor a week later for back pain.",
+        "accident_date": "2026-01-28",
+        "accident_location": "Route 9, Mile Marker 42",
+        "damage_description": "Total loss - front end collision with tree, engine compartment crushed",
+        "estimated_damage": 38000,
+        "injuries": "Back pain (reported 7 days post-accident)",
+        "police_report_number": "PR-2026-1102",
+        "witnesses": [],
+        "other_party": null,
+        "documents": ["police_report.pdf", "damage_photos.zip", "doctor_note.pdf"],
+        "expected_result": {
+            "risk_score": 72,
+            "decision": "REJECTED",
+            "reasoning": "Basic liability policy does not cover collision damage. Personal belongings not covered. Delayed medical treatment is a fraud indicator. Claim amount exceeds policy coverage."
+        }
+    }
+]
