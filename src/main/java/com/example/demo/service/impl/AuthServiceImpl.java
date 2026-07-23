@@ -34,11 +34,6 @@ public class AuthServiceImpl implements AuthService {
         }
         String email = request.getEmail().trim().toLowerCase();
         Optional<Customer> found = customerRepository.findByEmail(email);
-        if (!found.isPresent()) {
-            found = customerRepository.findAll().stream()
-                    .filter(c -> c.getEmail() != null && c.getEmail().trim().equalsIgnoreCase(email))
-                    .findFirst();
-        }
         if (found.isPresent() && found.get().getPassword().equals(request.getPassword())) {
             return found.get();
         }
@@ -51,8 +46,7 @@ public class AuthServiceImpl implements AuthService {
             return null;
         }
         String email = request.getEmail().trim().toLowerCase();
-        boolean exists = customerRepository.findAll().stream()
-                .anyMatch(c -> c.getEmail() != null && c.getEmail().trim().equalsIgnoreCase(email));
+        boolean exists = customerRepository.findByEmail(email).isPresent();
         if (exists) {
             return null;
         }
@@ -79,9 +73,7 @@ public class AuthServiceImpl implements AuthService {
             return false;
         }
         String email = request.getEmail().trim().toLowerCase();
-        Optional<Customer> customerOpt = customerRepository.findAll().stream()
-                .filter(c -> c.getEmail() != null && c.getEmail().trim().equalsIgnoreCase(email))
-                .findFirst();
+        Optional<Customer> customerOpt = customerRepository.findByEmail(email);
         if (customerOpt.isPresent()) {
             Customer customer = customerOpt.get();
             customer.setPassword(request.getNewPassword());
@@ -97,10 +89,10 @@ public class AuthServiceImpl implements AuthService {
             return null;
         }
         String identifier = request.getEmail().trim().toLowerCase();
-        Optional<Adjuster> found = adjusterRepository.findAll().stream()
-                .filter(a -> (a.getEmail() != null && a.getEmail().trim().equalsIgnoreCase(identifier)) ||
-                             (a.getEmployeeId() != null && a.getEmployeeId().trim().equalsIgnoreCase(identifier)))
-                .findFirst();
+        Optional<Adjuster> found = adjusterRepository.findByEmail(identifier);
+        if (!found.isPresent()) {
+            found = adjusterRepository.findByEmployeeIdIgnoreCase(identifier);
+        }
 
         if (found.isPresent() && found.get().getPassword().equals(request.getPassword())) {
             return found.get();
@@ -116,9 +108,7 @@ public class AuthServiceImpl implements AuthService {
         String email = request.getEmail().trim().toLowerCase();
         String empId = request.getEmployeeId().trim();
 
-        boolean exists = adjusterRepository.findAll().stream()
-                .anyMatch(a -> (a.getEmail() != null && a.getEmail().trim().equalsIgnoreCase(email)) ||
-                               (a.getEmployeeId() != null && a.getEmployeeId().trim().equalsIgnoreCase(empId)));
+        boolean exists = adjusterRepository.findByEmail(email).isPresent() || adjusterRepository.findByEmployeeIdIgnoreCase(empId).isPresent();
         if (exists) {
             return null;
         }

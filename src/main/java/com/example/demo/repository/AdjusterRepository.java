@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface AdjusterRepository extends JpaRepository<Adjuster, Long> {
     Optional<Adjuster> findByEmail(String email);
     Optional<Adjuster> findByEmployeeId(String employeeId);
+    Optional<Adjuster> findByEmployeeIdIgnoreCase(String employeeId);
 }
