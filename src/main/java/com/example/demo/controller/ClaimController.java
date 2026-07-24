@@ -8,6 +8,8 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,6 +22,8 @@ import java.util.Optional;
 @RequestMapping("/api/claims")
 @CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")
 public class ClaimController {
+
+    private static final Logger logger = LoggerFactory.getLogger(ClaimController.class);
 
     @Autowired
     private ClaimService claimService;
@@ -54,7 +58,7 @@ public class ClaimController {
             return getErrorResponse(bindingResult);
         }
         Claim claim = claimService.submitClaim(request, customerEmail, customerName);
-        System.out.println("[CLAIM API] Claim Submitted & Persisted in DB: " + claim.getId() + " | Policyholder: " + claim.getPolicyholder());
+        logger.info("[CLAIM API] Claim Submitted & Persisted in DB: {} | Policyholder: {}", claim.getId(), claim.getPolicyholder());
         return ResponseEntity.status(HttpStatus.CREATED).body(claim);
     }
 
@@ -69,7 +73,7 @@ public class ClaimController {
         }
         Claim updatedClaim = claimService.updateClaimStatus(id, request);
         if (updatedClaim != null) {
-            System.out.println("[CLAIM API] Claim Status Updated in DB: " + id + " | New Status: " + request.getStatus());
+            logger.info("[CLAIM API] Claim Status Updated in DB: {} | New Status: {}", id, request.getStatus());
             return ResponseEntity.ok(updatedClaim);
         }
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Claim not found"));

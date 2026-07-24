@@ -397,7 +397,9 @@ public class AiServiceImpl implements AiService {
         if (matcher.find()) {
             try {
                 return Integer.parseInt(matcher.group(1));
-            } catch (NumberFormatException ignored) {}
+            } catch (NumberFormatException ignored) {
+                logger.debug("Parsing failed: {}", ignored.getMessage()); // ignored intentionally
+            }
         }
         return 30;
     }

@@ -10,11 +10,13 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.security.SecureRandom;
 import java.util.Optional;
-import java.util.Random;
 
 @Service
 public class AuthServiceImpl implements AuthService {
+
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     @Autowired
     private CustomerRepository customerRepository;
@@ -58,7 +60,7 @@ public class AuthServiceImpl implements AuthService {
         
         String policyNum = request.getPolicyNumber();
         if (policyNum == null || policyNum.trim().isEmpty()) {
-            policyNum = "SF-" + (100000 + new Random().nextInt(900000)) + "-AZ";
+            policyNum = "SF-" + (100000 + SECURE_RANDOM.nextInt(900000)) + "-AZ";
         } else {
             policyNum = policyNum.trim();
         }

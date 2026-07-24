@@ -13,11 +13,14 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.security.SecureRandom;
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 public class ClaimServiceImpl implements ClaimService {
+
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     @Autowired
     private ClaimRepository claimRepository;
@@ -52,7 +55,7 @@ public class ClaimServiceImpl implements ClaimService {
 
     @Override
     public Claim submitClaim(SubmitClaimRequest request, String customerEmail, String customerName) {
-        String claimId = "CV-" + (99828 + new Random().nextInt(5000));
+        String claimId = "CV-" + (99828 + SECURE_RANDOM.nextInt(5000));
         
         DateTimeFormatter customDateFormatter = DateTimeFormatter.ofPattern("MMM dd, yyyy", Locale.US);
         DateTimeFormatter fullTimeFormatter = DateTimeFormatter.ofPattern("MMM dd, yyyy 'at' hh:mm a", Locale.US);

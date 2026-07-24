@@ -5,6 +5,8 @@ import com.example.demo.entity.Adjuster;
 import com.example.demo.entity.Customer;
 import com.example.demo.service.AuthService;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,8 @@ import java.util.Map;
 @CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")
 public class AuthController {
 
+    private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
+
     @Autowired
     private AuthService authService;
 
@@ -29,7 +33,7 @@ public class AuthController {
         }
         Customer customer = authService.customerLogin(request);
         if (customer != null) {
-            System.out.println("[AUTH API] Customer Login successful for email: " + customer.getEmail());
+            logger.info("[AUTH API] Customer Login successful for email: {}", customer.getEmail());
             return ResponseEntity.ok(customer);
         }
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password"));
@@ -42,7 +46,7 @@ public class AuthController {
         }
         Customer customer = authService.customerRegister(request);
         if (customer != null) {
-            System.out.println("[AUTH API] Customer Registered & Persisted in DB: " + customer.getEmail() + " | ID: " + customer.getId());
+            logger.info("[AUTH API] Customer Registered & Persisted in DB: {} | ID: {}", customer.getEmail(), customer.getId());
             return ResponseEntity.ok(customer);
         }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", "Registration failed. Email may already be in use."));
@@ -67,7 +71,7 @@ public class AuthController {
         }
         Adjuster adjuster = authService.adjusterLogin(request);
         if (adjuster != null) {
-            System.out.println("[AUTH API] Adjuster Login successful for email: " + adjuster.getEmail());
+            logger.info("[AUTH API] Adjuster Login successful for email: {}", adjuster.getEmail());
             return ResponseEntity.ok(adjuster);
         }
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email, employee ID or password"));
@@ -80,7 +84,7 @@ public class AuthController {
         }
         Adjuster adjuster = authService.adjusterRegister(request);
         if (adjuster != null) {
-            System.out.println("[AUTH API] Adjuster Registered & Persisted in DB: " + adjuster.getEmail() + " | Employee ID: " + adjuster.getEmployeeId());
+            logger.info("[AUTH API] Adjuster Registered & Persisted in DB: {} | Employee ID: {}", adjuster.getEmail(), adjuster.getEmployeeId());
             return ResponseEntity.ok(adjuster);
         }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", "Registration failed. Email or Employee ID may already be in use."));

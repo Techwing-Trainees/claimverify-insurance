@@ -1,0 +1,132 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< com.example:claimverify-backend >-------------------
+[INFO] Building claimverify-backend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ claimverify-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ claimverify-backend ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ claimverify-backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ claimverify-backend ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ claimverify-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.demo.ClaimverifyBackendApplicationTests
+12:14:01.194 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.demo.ClaimverifyBackendApplicationTests]: ClaimverifyBackendApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:14:01.324 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.demo.ClaimverifyBackendApplication for test class com.example.demo.ClaimverifyBackendApplicationTests
+12:14:01.481 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.2)
+
+2026-07-23T12:14:01.760+05:30  INFO 24528 --- [           main] c.e.d.ClaimverifyBackendApplicationTests : Starting ClaimverifyBackendApplicationTests using Java 24.0.2 with PID 24528 (started by Sri Vellanki in C:\Users\Sri Vellanki\Videos\Captures\claimverify-insurance)
+2026-07-23T12:14:01.761+05:30  INFO 24528 --- [           main] c.e.d.ClaimverifyBackendApplicationTests : No active profile set, falling back to 1 default profile: "default"
+2026-07-23T12:14:02.646+05:30  INFO 24528 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-23T12:14:02.733+05:30  INFO 24528 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 79 ms. Found 4 JPA repository interfaces.
+2026-07-23T12:14:03.319+05:30  INFO 24528 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-23T12:14:03.393+05:30  INFO 24528 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-07-23T12:14:03.429+05:30  INFO 24528 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-07-23T12:14:03.734+05:30  INFO 24528 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-23T12:14:03.762+05:30  INFO 24528 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-07-23T12:14:03.946+05:30  INFO 24528 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:claimverify user=SA
+2026-07-23T12:14:03.948+05:30  INFO 24528 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-07-23T12:14:03.978+05:30  WARN 24528 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-23T12:14:04.875+05:30  INFO 24528 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists adjusters cascade 
+Hibernate: drop table if exists claim_discrepancies cascade 
+Hibernate: drop table if exists claim_documents cascade 
+Hibernate: drop table if exists claim_evidence_photos cascade 
+Hibernate: drop table if exists claim_file cascade 
+Hibernate: drop table if exists claim_messages cascade 
+Hibernate: drop table if exists claim_timeline cascade 
+Hibernate: drop table if exists claims cascade 
+Hibernate: drop table if exists customers cascade 
+Hibernate: create table adjusters (id bigint generated by default as identity, email varchar(255) unique, employee_id varchar(255) unique, name varchar(255), password varchar(255), role varchar(255), primary key (id))
+Hibernate: create table claim_discrepancies (claim_id varchar(255) not null, discrepancy varchar(255))
+Hibernate: create table claim_documents (claim_id varchar(255) not null, content TEXT, name varchar(255), public_id varchar(255), size varchar(255), url varchar(255))
+Hibernate: create table claim_evidence_photos (claim_id varchar(255) not null, photo_name varchar(255))
+Hibernate: create table claim_file (id bigint generated by default as identity, uploaded_at timestamp(6), claim_id varchar(255), file_name varchar(255), file_url varchar(255), primary key (id))
+Hibernate: create table claim_messages (claim_id varchar(255) not null, id varchar(255), sender varchar(255), sender_name varchar(255), text varchar(255), timestamp varchar(255))
+Hibernate: create table claim_timeline (claim_id varchar(255) not null, date varchar(255), description varchar(255), title varchar(255))
+Hibernate: create table claims (risk_score integer, adjuster_name varchar(255), coverage varchar(255), damage_image_public_id varchar(255), damage_image_url varchar(255), date_submitted varchar(255), deductible varchar(255), est_completion varchar(255), id varchar(255) not null, incident_date varchar(255), incident_location varchar(255), insurance_provider varchar(255), open_claw_decision varchar(255), payout_status varchar(255), police_statement_public_id varchar(255), police_statement_url varchar(255), policy_number varchar(255), policy_start varchar(255), policyholder varchar(255), policyholder_email varchar(255), risk_level varchar(255), status varchar(255), subtype varchar(255), type varchar(255), ai_analysis TEXT, draft_notification TEXT, open_claw_recommendation TEXT, statement TEXT, primary key (id))
+Hibernate: create table customers (id bigint generated by default as identity, email varchar(255) unique, name varchar(255), password varchar(255), policy_number varchar(255), provider varchar(255), primary key (id))
+Hibernate: alter table if exists claim_discrepancies add constraint FKeaox9ckf9iym05aam5se5ncie foreign key (claim_id) references claims
+Hibernate: alter table if exists claim_documents add constraint FK1wmywqj1uideimwd7pdc8rxh4 foreign key (claim_id) references claims
+Hibernate: alter table if exists claim_evidence_photos add constraint FKfi2ne5aqxwlusypk14s3klp2m foreign key (claim_id) references claims
+Hibernate: alter table if exists claim_messages add constraint FKarlb7ga609x3fbl0tmocd9sbc foreign key (claim_id) references claims
+Hibernate: alter table if exists claim_timeline add constraint FK1qd9e7552ma1uh9o349tc0w1e foreign key (claim_id) references claims
+2026-07-23T12:14:04.936+05:30  INFO 24528 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Users/Sri%20Vellanki/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.18/tomcat-embed-core-10.1.18.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-07-23T12:14:06.314+05:30  WARN 24528 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-23T12:14:06.754+05:30  INFO 24528 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-07-23T12:14:06.754+05:30  INFO 24528 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-07-23T12:14:06.755+05:30  INFO 24528 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-07-23T12:14:06.779+05:30  INFO 24528 --- [           main] c.e.d.ClaimverifyBackendApplicationTests : Started ClaimverifyBackendApplicationTests in 5.309 seconds (process running for 6.437)
+WARNING: A Java agent has been loaded dynamically (C:\Users\Sri Vellanki\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.11\byte-buddy-agent-1.14.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Hibernate: select c1_0.id,c1_0.adjuster_name,c1_0.ai_analysis,c1_0.coverage,c1_0.damage_image_public_id,c1_0.damage_image_url,c1_0.date_submitted,c1_0.deductible,c1_0.draft_notification,c1_0.est_completion,c1_0.incident_date,c1_0.incident_location,c1_0.insurance_provider,c1_0.open_claw_decision,c1_0.open_claw_recommendation,c1_0.payout_status,c1_0.police_statement_public_id,c1_0.police_statement_url,c1_0.policy_number,c1_0.policy_start,c1_0.policyholder,c1_0.policyholder_email,c1_0.risk_level,c1_0.risk_score,c1_0.statement,c1_0.status,c1_0.subtype,c1_0.type from claims c1_0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.390 s -- in com.example.demo.ClaimverifyBackendApplicationTests
+[INFO] Running com.example.demo.controller.AuthControllerTests
+2026-07-23T12:14:07.425+05:30  INFO 24528 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.demo.controller.AuthControllerTests]: AuthControllerTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-07-23T12:14:07.439+05:30  INFO 24528 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.demo.ClaimverifyBackendApplication for test class com.example.demo.controller.AuthControllerTests
+Hibernate: select a1_0.id,a1_0.email,a1_0.employee_id,a1_0.name,a1_0.password,a1_0.role from adjusters a1_0
+Hibernate: insert into adjusters (email,employee_id,name,password,role,id) values (?,?,?,?,?,default)
+[AUTH API] Adjuster Registered & Persisted in DB: sarah.jenkins@claimverify.com | Employee ID: EMP-7788
+Hibernate: select a1_0.id,a1_0.email,a1_0.employee_id,a1_0.name,a1_0.password,a1_0.role from adjusters a1_0
+[AUTH API] Adjuster Login successful for email: sarah.jenkins@claimverify.com
+Hibernate: select c1_0.id,c1_0.email,c1_0.name,c1_0.password,c1_0.policy_number,c1_0.provider from customers c1_0
+Hibernate: insert into customers (email,name,password,policy_number,provider,id) values (?,?,?,?,?,default)
+[AUTH API] Customer Registered & Persisted in DB: johndoe@example.com | ID: 1
+Hibernate: select c1_0.id,c1_0.email,c1_0.name,c1_0.password,c1_0.policy_number,c1_0.provider from customers c1_0 where c1_0.email=?
+[AUTH API] Customer Login successful for email: johndoe@example.com
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.224 s -- in com.example.demo.controller.AuthControllerTests
+[INFO] Running com.example.demo.controller.ClaimControllerTests
+2026-07-23T12:14:07.651+05:30  INFO 24528 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.demo.controller.ClaimControllerTests]: ClaimControllerTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-07-23T12:14:07.654+05:30  INFO 24528 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.demo.ClaimverifyBackendApplication for test class com.example.demo.controller.ClaimControllerTests
+2026-07-23T12:14:07.690+05:30  INFO 24528 --- [           main] c.e.demo.service.impl.AiServiceImpl      : Calling Gen-AI Python Pipeline Service at: http://localhost:8000/api/v1/claims
+2026-07-23T12:14:07.746+05:30  WARN 24528 --- [           main] c.e.demo.service.impl.AiServiceImpl      : Unable to reach Gen-AI microservice (http://localhost:8000/api/v1/claims), falling back to embedded Gemini logic: I/O error on POST request for "http://localhost:8000/api/v1/claims": null
+Hibernate: select c1_0.id,c1_0.adjuster_name,c1_0.ai_analysis,c1_0.coverage,c1_0.damage_image_public_id,c1_0.damage_image_url,c1_0.date_submitted,c1_0.deductible,c1_0.draft_notification,c1_0.est_completion,c1_0.incident_date,c1_0.incident_location,c1_0.insurance_provider,c1_0.open_claw_decision,c1_0.open_claw_recommendation,c1_0.payout_status,c1_0.police_statement_public_id,c1_0.police_statement_url,c1_0.policy_number,c1_0.policy_start,c1_0.policyholder,c1_0.policyholder_email,c1_0.risk_level,c1_0.risk_score,c1_0.statement,c1_0.status,c1_0.subtype,c1_0.type from claims c1_0 where c1_0.id=?
+[CLAIM API] Claim Submitted & Persisted in DB: CV-100761 | Policyholder: Texas Customer
+[CLAIM API] Claim Status Updated in DB: CV-100761 | New Status: Under Review
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.176 s -- in com.example.demo.controller.ClaimControllerTests
+[INFO] Running com.example.demo.controller.OpenClawControllerTests
+2026-07-23T12:14:07.829+05:30  INFO 24528 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.demo.controller.OpenClawControllerTests]: OpenClawControllerTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-07-23T12:14:07.832+05:30  INFO 24528 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.demo.ClaimverifyBackendApplication for test class com.example.demo.controller.OpenClawControllerTests
+Hibernate: select c1_0.id,c1_0.adjuster_name,c1_0.ai_analysis,c1_0.coverage,c1_0.damage_image_public_id,c1_0.damage_image_url,c1_0.date_submitted,c1_0.deductible,c1_0.draft_notification,c1_0.est_completion,c1_0.incident_date,c1_0.incident_location,c1_0.insurance_provider,c1_0.open_claw_decision,c1_0.open_claw_recommendation,c1_0.payout_status,c1_0.police_statement_public_id,c1_0.police_statement_url,c1_0.policy_number,c1_0.policy_start,c1_0.policyholder,c1_0.policyholder_email,c1_0.risk_level,c1_0.risk_score,c1_0.statement,c1_0.status,c1_0.subtype,c1_0.type from claims c1_0 where c1_0.id=?
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.example.demo.controller.OpenClawControllerTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.475 s
+[INFO] Finished at: 2026-07-23T12:14:08+05:30
+[INFO] ------------------------------------------------------------------------
