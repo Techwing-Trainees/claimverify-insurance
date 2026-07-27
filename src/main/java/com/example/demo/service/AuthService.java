@@ -1,6 +1,9 @@
 package com.example.demo.service;
 
-import com.example.demo.dto.*;
+import com.example.demo.dto.LoginRequest;
+import com.example.demo.dto.RegisterCustomerRequest;
+import com.example.demo.dto.ResetPasswordRequest;
+import com.example.demo.dto.RegisterAdjusterRequest;
 import com.example.demo.entity.Adjuster;
 import com.example.demo.entity.Customer;
 

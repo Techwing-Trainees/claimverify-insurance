@@ -14,22 +14,28 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.security.SecureRandom;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class ClaimServiceImpl implements ClaimService {
 
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
-    @Autowired
-    private ClaimRepository claimRepository;
+    private final ClaimRepository claimRepository;
 
-    @Autowired
-    private com.example.demo.service.AiService aiService;
+    private final com.example.demo.service.AiService aiService;
 
-    @Autowired
-    private com.example.demo.service.OpenClawService openClawService;
+    private final com.example.demo.service.OpenClawService openClawService;
 
 
 

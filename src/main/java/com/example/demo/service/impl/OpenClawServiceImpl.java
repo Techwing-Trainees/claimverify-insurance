@@ -9,15 +9,20 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class OpenClawServiceImpl implements OpenClawService {
 
     private static final Logger logger = LoggerFactory.getLogger(OpenClawServiceImpl.class);
 
-    @Autowired
-    private RestClient restClient;
+    private final RestClient restClient;
 
     @Value("${openclaw.service.url:http://localhost:8080/api/openclaw/workflow}")
     private String openClawUrl;

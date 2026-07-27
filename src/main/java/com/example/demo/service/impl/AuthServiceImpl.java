@@ -1,6 +1,9 @@
 package com.example.demo.service.impl;
 
-import com.example.demo.dto.*;
+import com.example.demo.dto.LoginRequest;
+import com.example.demo.dto.RegisterCustomerRequest;
+import com.example.demo.dto.ResetPasswordRequest;
+import com.example.demo.dto.RegisterAdjusterRequest;
 import com.example.demo.entity.Adjuster;
 import com.example.demo.entity.Customer;
 import com.example.demo.repository.AdjusterRepository;
@@ -13,16 +16,17 @@ import org.springframework.stereotype.Service;
 import java.security.SecureRandom;
 import java.util.Optional;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
-    @Autowired
-    private CustomerRepository customerRepository;
+    private final CustomerRepository customerRepository;
 
-    @Autowired
-    private AdjusterRepository adjusterRepository;
+    private final AdjusterRepository adjusterRepository;
 
     @PostConstruct
     public void init() {

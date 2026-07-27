@@ -12,7 +12,11 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -21,11 +25,15 @@ public class AiServiceImpl implements AiService {
 
     private static final Logger logger = LoggerFactory.getLogger(AiServiceImpl.class);
 
-    @Autowired(required = false)
-    private ChatLanguageModel chatLanguageModel;
+    private final ChatLanguageModel chatLanguageModel;
 
-    @Autowired(required = false)
     private RestClient restClient;
+
+    public AiServiceImpl(@Autowired(required = false) ChatLanguageModel chatLanguageModel,
+                         @Autowired(required = false) RestClient restClient) {
+        this.chatLanguageModel = chatLanguageModel;
+        this.restClient = restClient;
+    }
 
     @Value("${genai.service.url:http://localhost:8000}")
     private String genAiServiceUrl;

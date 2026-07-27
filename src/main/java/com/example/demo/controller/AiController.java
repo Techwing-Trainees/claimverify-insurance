@@ -4,17 +4,22 @@ import com.example.demo.dto.GenAiPipelineResultDto;
 import com.example.demo.service.AiService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/ai")
+@RequiredArgsConstructor
 public class AiController {
 
-    @Autowired
-    private AiService aiService;
+    private final AiService aiService;
 
     /**
      * Analyze an accident statement and uploaded text documents against customer policy rules using Gemini AI / Gen-AI Pipeline.
